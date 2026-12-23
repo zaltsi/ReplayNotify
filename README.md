@@ -7,7 +7,7 @@ Know when your replay was requested or saved — without leaving the game.
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-2563EB?style=flat-square)
 [![MIT](https://img.shields.io/badge/License-MIT-67E6A8?style=flat-square)](LICENSE)
 
-![ReplayNotify notification styles](docs/notifications.png)
+![ReplayNotify notification styles](notifications.png)
 
 - Customizable HUD with position, color, opacity, size and animation controls.
 - Four sound effects, eight optional voice lines and support for your own WAV.
@@ -21,9 +21,9 @@ Know when your replay was requested or saved — without leaving the game.
 3. In **General**, enable ReplayNotify and click **Test notification**.
 4. Start OBS Replay Buffer. Save a replay with your chosen hotkey.
 
-![Visual quick-start guide](docs/quick-start.png)
+![Visual quick-start guide](quick-start.png)
 
-Keep the Lua script, EXE, `sounds/` and `voices/` together. The EXE is unsigned; [build it yourself](docs/REFERENCE.md#build-from-source) if you prefer.
+Keep the Lua script, EXE, `sounds/` and `voices/` together. The EXE is unsigned; [build it yourself](REFERENCE.md#build-from-source) if you prefer.
 
 ## Choose your timing
 
@@ -40,7 +40,7 @@ Immediate feedback acknowledges a request, not a confirmed file. The optional wa
 
 ## Recommended settings
 
-![Two recommended setups](docs/recommended.png)
+![Two recommended setups](recommended.png)
 
 | Setting | Windowed / borderless | Exclusive fullscreen |
 |---|---|---|
@@ -65,7 +65,7 @@ For the default HUD look: **top right · 3 seconds · 95% opacity · 100% size �
 
 ReplayNotify uses an ordinary topmost desktop window. True exclusive fullscreen can bypass Windows' desktop compositor, so a separate window cannot reliably appear on top. Other overlays may integrate with the game or graphics platform; ReplayNotify deliberately avoids game injection and anti-cheat workarounds. Tested in CS2: the HUD appeared in Fullscreen Windowed, but not in Fullscreen. Actual presentation mode was not measured.
 
-For exclusive fullscreen, use **Immediate request + warning audio**. [Read the technical explanation and research](docs/REFERENCE.md#fullscreen-gaming).
+For exclusive fullscreen, use **Immediate request + warning audio**. [Read the technical explanation and research](REFERENCE.md#fullscreen-gaming).
 
 ## Troubleshooting & more
 
@@ -74,7 +74,7 @@ For exclusive fullscreen, use **Immediate request + warning audio**. [Read the t
 - **Warning despite a saved replay?** Increase the timeout and avoid overlapping save requests.
 - **Update/uninstall?** Replace files in the same folder while OBS is closed, or remove the script from Tools → Scripts.
 
-[Complete settings reference · technical details · build instructions](docs/REFERENCE.md)  
+[Complete settings reference · technical details · build instructions](REFERENCE.md)  
 [Report a bug or suggest an improvement](https://github.com/zaltsi/ReplayNotify/issues)
 
 Open source under the [MIT license](LICENSE).

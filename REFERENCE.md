@@ -103,7 +103,7 @@ Normal / Confirmed mode, notifications enabled, visual popup enabled, primary mo
 
 Soft pop, Digital confirmation, softened Glass bell, Smooth chime.
 
-The four effects are original synthesized PCM WAVs. Eight AI-generated voice lines are included, created with TTSMaker's free text-to-speech service and bundled for offline playback. Use **Custom WAV** for your own sounds: local, uncompressed 8-bit or 16-bit PCM, mono or stereo, 8–96 kHz, up to 10 MB. The full voice list and audio attribution are documented in [VOICE-PACK.md](../VOICE-PACK.md).
+The four effects are original synthesized PCM WAVs. Eight AI-generated voice lines are included, created with TTSMaker's free text-to-speech service and bundled for offline playback. Use **Custom WAV** for your own sounds: local, uncompressed 8-bit or 16-bit PCM, mono or stereo, 8–96 kHz, up to 10 MB. The full voice list and audio attribution are documented in [VOICE-PACK.md](VOICE-PACK.md).
 
 Sounds can be captured by OBS Desktop Audio. Choose None and disable warning sound if you want silent notifications, or configure audio capture accordingly.
 
