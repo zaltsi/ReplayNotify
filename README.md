@@ -17,14 +17,17 @@ See a small popup and hear a sound when you save a replay, without leaving your 
 
 ## How to install
 
-1. Download [**ReplayNotify-v2.2.zip**](https://github.com/zaltsi/ReplayNotify/releases/latest) and extract it to a folder you want to keep.
+1. Download [**ReplayNotify-v2.2.zip**](https://github.com/zaltsi/ReplayNotify/releases/latest) and extract it to a permanent folder, such as `Documents\ReplayNotify`.
 2. In OBS, go to **Tools > Scripts**, click **+** and select `ReplayNotify.lua`.
 3. In **General**, click **Test notification**.
 4. Enable Replay Buffer in **Settings > Output > Replay Buffer**, set a **Save Replay** hotkey in **Settings > Hotkeys**, and click **Start Replay Buffer**.
 
+> [!IMPORTANT]
+> **Do not delete or move the extracted folder after setup.** OBS loads the script and its files from this folder every time ReplayNotify runs. You can safely delete the downloaded ZIP after extracting it.
+
 ![Installation guide](quick-start.png)
 
-Keep the extracted files together. No separate installation is needed.
+No separate installation is needed.
 
 ## Choose your notification mode
 
