@@ -1,80 +1,87 @@
 # ReplayNotify
 
-**Instant replay feedback for OBS Studio.**  
-Know when your replay was requested or saved — without leaving the game.
+**A replay saved notification for OBS Studio.**
 
-[![Download v2.1](https://img.shields.io/badge/Download-v2.1-67E6A8?style=for-the-badge&logo=github&logoColor=white)](https://github.com/zaltsi/ReplayNotify/releases/latest)
+See a small popup and hear a sound when you save a replay, without leaving your game.
+
+[![Download v2.2](https://img.shields.io/badge/Download-v2.2-67E6A8?style=for-the-badge&logo=github&logoColor=white)](https://github.com/zaltsi/ReplayNotify/releases/latest)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-2563EB?style=flat-square)
 [![MIT](https://img.shields.io/badge/License-MIT-67E6A8?style=flat-square)](LICENSE)
 
-![ReplayNotify notification styles](notifications.png)
+![ReplayNotify save and warning popups](notifications.png)
 
-- Customizable HUD with position, color, opacity, size and animation controls.
-- Four sound effects, eight optional voice lines and support for your own WAV.
-- Confirmed or fast feedback, with an optional unconfirmed-save warning.
-- No game injection, admin rights, always-running helper or extra overlay software.
+- Customizable popup and notification sounds.
+- Four sound effects, eight voice lines and custom WAV support.
+- Use the popup and sound together, or sound only.
+- No game injection, extra overlay software or administrator rights.
 
-## Quick start
+## How to install
 
-1. [Download **ReplayNotify-v2.1.zip**](https://github.com/zaltsi/ReplayNotify/releases/latest) and extract the entire ZIP.
-2. In OBS, open **Tools → Scripts → +** and select `ReplayNotify.lua`.
-3. In **General**, enable ReplayNotify and click **Test notification**.
-4. Start OBS Replay Buffer. Save a replay with your chosen hotkey.
+1. Download [**ReplayNotify-v2.2.zip**](https://github.com/zaltsi/ReplayNotify/releases/latest) and extract it to a folder you want to keep.
+2. In OBS, go to **Tools > Scripts**, click **+** and select `ReplayNotify.lua`.
+3. In **General**, click **Test notification**.
+4. Enable Replay Buffer in **Settings > Output > Replay Buffer**, set a **Save Replay** hotkey in **Settings > Hotkeys**, and click **Start Replay Buffer**.
 
-![Visual quick-start guide](quick-start.png)
+![Installation guide](quick-start.png)
 
-Keep the Lua script, EXE, `sounds/` and `voices/` together. The EXE is unsigned; [build it yourself](REFERENCE.md#build-from-source) if you prefer.
+Keep the extracted files together. No separate installation is needed.
 
-## Choose your timing
+## Choose your notification mode
+
+Both modes say **Replay saved** and play the same sound. Choose when you want the notification to appear:
 
 | | Normal / Confirmed (default) | Immediate request |
 |---|---|---|
-| Feedback | OBS confirms the save | Feedback when you press the hotkey |
-| Delay | Typically 1–2 seconds in testing | No intentional disk-write delay |
-| Hotkey | Existing OBS Save Replay | ReplayNotify: Save Replay |
-| Best for | Confirmed feedback | Fast gaming feedback |
+| When | After OBS saves the replay | When you press the hotkey |
+| Delay | Usually 1–2 seconds in testing | No waiting for the file to save |
+| Hotkey | OBS **Save Replay** | **ReplayNotify: Save Replay** |
 
-**To use Immediate:** select it in General, then go to **Settings → Hotkeys**, bind **ReplayNotify: Save Replay**, and remove the conflicting original Save Replay binding.
+**Normal:** Use this if you want to be sure OBS has reported a successful save. No hotkey changes needed if you already have one.
 
-Immediate feedback acknowledges a request, not a confirmed file. The optional warning appears after **5 seconds** if OBS hasn't confirmed a save. The warning HUD is on by default; warning audio is off. A warning may also mean the save is just slow, so check your replay folder. It cannot detect an OBS crash.
+**Immediate:** Use this if you want the notification as soon as possible. In the script's **General** section, set **Notification timing** to Immediate request. Then go to **OBS Settings > Hotkeys**, bind **ReplayNotify: Save Replay**, and remove the same key from the original Save Replay hotkey.
 
-## Recommended settings
+### Save warning (Immediate only)
 
-![Two recommended setups](recommended.png)
+Immediate mode says Replay saved before OBS finishes saving. If OBS hasn't confirmed the save after 5 seconds, you can get an orange **Replay unconfirmed** warning.
 
-| Setting | Windowed / borderless | Exclusive fullscreen |
+- Warning popup: **On by default**.
+- Warning sound: **Off by default**. Recommended for exclusive fullscreen.
+
+A warning may mean the save is just slow, not that it failed. Check your replay folder. This feature cannot detect an OBS crash.
+
+## Customize your notification
+
+Open **Tools > Scripts > ReplayNotify.lua** and choose a settings section:
+
+| Section | Settings |
+|---|---|
+| General | Enable/disable, popup, timing, test |
+| Appearance | Position, colors, duration, opacity, size, animation, monitor |
+| Sound | Sound effects, voices, volume, custom WAV, preview |
+| Save warning | Warning popup, sound and timeout (Immediate only) |
+
+![Recommended settings for gaming](recommended.png)
+
+[See all included voices and sound options](VOICE-PACK.md)
+
+## Fullscreen games
+
+| Game display mode | Popup | Sound |
 |---|---|---|
-| Notification timing | Normal / Confirmed (or Immediate) | Immediate request |
-| Visual popup | On | Off (optional) |
-| Sound | Digital confirmation | Digital confirmation |
-| Volume | 50% | 50% |
-| Monitor | Primary | Primary |
-| Warning HUD | On if Immediate | Optional |
-| Warning audio | Optional | On |
-| Warning timeout | 5 s if Immediate | 5 s |
+| Windowed | Yes | Yes |
+| Borderless / Fullscreen Windowed | Usually | Yes |
+| True exclusive fullscreen | Not supported | Yes |
 
-For the default HUD look: **top right · 3 seconds · 95% opacity · 100% size · no animation**. Change it in **Appearance** and preview it anytime. Sound settings and the voice list are in [VOICE-PACK.md](VOICE-PACK.md).
+ReplayNotify uses a separate Windows popup. Exclusive fullscreen games can prevent that popup from appearing over the game. ReplayNotify avoids injecting code into games to display it.
 
-## Fullscreen compatibility
+For exclusive fullscreen, use **Immediate request + warning sound**, or switch to borderless fullscreen if you want the popup too. In CS2, the popup worked in Fullscreen Windowed but not Fullscreen.
 
-| Display mode | HUD | Sound |
-|---|---|---|
-| Windowed | ✓ | ✓ |
-| Borderless / Fullscreen Windowed | ✓ Generally | ✓ |
-| True exclusive fullscreen | Not supported | ✓ |
+[More about fullscreen limitations](REFERENCE.md#fullscreen-gaming)
 
-ReplayNotify uses an ordinary topmost desktop window. True exclusive fullscreen can bypass Windows' desktop compositor, so a separate window cannot reliably appear on top. Other overlays may integrate with the game or graphics platform; ReplayNotify deliberately avoids game injection and anti-cheat workarounds. Tested in CS2: the HUD appeared in Fullscreen Windowed, but not in Fullscreen. Actual presentation mode was not measured.
+## Open source
 
-For exclusive fullscreen, use **Immediate request + warning audio**. [Read the technical explanation and research](REFERENCE.md#fullscreen-gaming).
+`ReplayNotify.lua` handles OBS events and sounds. `ReplayNotify.exe` draws the popup and only runs when needed. The unsigned EXE's [C# source](ReplayNotify.cs) and [build script](build.ps1) are included so you can review and [compile it yourself](REFERENCE.md#build-from-source).
 
-## Troubleshooting & more
+To update, close OBS and replace the files in the same folder. To uninstall, remove the Lua script from **Tools > Scripts**.
 
-- **No popup?** Check the monitor setting, visual popup toggle, game display mode and EXE location.
-- **No sound?** Preview the sound, check volume, start Replay Buffer and check your hotkey.
-- **Warning despite a saved replay?** Increase the timeout and avoid overlapping save requests.
-- **Update/uninstall?** Replace files in the same folder while OBS is closed, or remove the script from Tools → Scripts.
-
-[Complete settings reference · technical details · build instructions](REFERENCE.md)  
-[Report a bug or suggest an improvement](https://github.com/zaltsi/ReplayNotify/issues)
-
-Open source under the [MIT license](LICENSE).
+[Full settings guide and troubleshooting](REFERENCE.md) · [Report an issue](https://github.com/zaltsi/ReplayNotify/issues)

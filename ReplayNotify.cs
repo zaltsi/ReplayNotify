@@ -28,7 +28,6 @@ internal static class Program
         string sound = args.Length > 2 ? args[2] : "silent";
         if (sound == "sound") sound = "system";
         bool preview = args.Length > 3 && args[3] == "preview";
-        bool requested = args.Length > 3 && args[3] == "request";
         bool warning = args.Length > 3 && args[3] == "warning";
         int opacity = 96;
         if (args.Length > 4 && !int.TryParse(args[4], out opacity)) opacity = 96;
@@ -56,7 +55,7 @@ internal static class Program
         Application.SetCompatibleTextRenderingDefault(false);
         bool primaryOnly = args.Length > 12 && args[12] == "primary";
         Rectangle bounds = !primaryOnly && foreground != IntPtr.Zero ? Screen.FromHandle(foreground).Bounds : Screen.PrimaryScreen.Bounds;
-        using (var popup = new Popup(bounds, seconds, corner, sound, preview, requested, warning, opacity, background, accent, text, customPath, volume, size, animation))
+        using (var popup = new Popup(bounds, seconds, corner, sound, preview, warning, opacity, background, accent, text, customPath, volume, size, animation))
             Application.Run(popup);
     }
     private static Color ParseColor(string[] args, int index, Color fallback)
@@ -70,7 +69,7 @@ internal static class Program
 internal sealed class Popup : Form
 {
     private readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
-    private readonly bool preview, requested, warning;
+    private readonly bool preview, warning;
     private readonly string sound, customPath;
     private readonly Color accent, text;
     private readonly int volume;
@@ -87,11 +86,10 @@ internal sealed class Popup : Form
     private bool hidden;
     private bool initialFrameReady;
 
-    internal Popup(Rectangle screen, int seconds, string corner, string sound, bool preview, bool requested, bool warning, int opacity, Color background, Color accent, Color text, string customPath, int volume, int size, string animation)
+    internal Popup(Rectangle screen, int seconds, string corner, string sound, bool preview, bool warning, int opacity, Color background, Color accent, Color text, string customPath, int volume, int size, string animation)
     {
         this.sound = sound;
         this.preview = preview;
-        this.requested = requested;
         this.warning = warning;
         this.accent = warning ? Color.FromArgb(255, 183, 77) : accent;
         this.text = text;
@@ -113,7 +111,7 @@ internal sealed class Popup : Form
         DoubleBuffered = true;
         SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint |
             ControlStyles.OptimizedDoubleBuffer | ControlStyles.Opaque, true);
-        ClientSize = new Size(Px(warning ? 252 : (preview || requested ? 222 : 185)), Px(54));
+        ClientSize = new Size(Px(warning ? 252 : (preview ? 222 : 185)), Px(54));
         int margin = Px(22);
         Location = new Point(corner.EndsWith("l", StringComparison.Ordinal) ? screen.Left + margin : screen.Right - Width - margin,
             corner.StartsWith("b", StringComparison.Ordinal) ? screen.Bottom - Height - margin : screen.Top + margin);
@@ -217,7 +215,7 @@ internal sealed class Popup : Form
         using (var ink = new SolidBrush(text))
         using (var format = new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Center, FormatFlags = StringFormatFlags.NoWrap })
         {
-            g.DrawString(warning ? "Replay unconfirmed" : (preview ? "Test notification" : (requested ? "Replay requested" : "Replay saved")), title, ink,
+            g.DrawString(warning ? "Replay unconfirmed" : (preview ? "Test notification" : "Replay saved"), title, ink,
                 new RectangleF(54, 0, Width / scale - 60, 54), format);
         }
     }

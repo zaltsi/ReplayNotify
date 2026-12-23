@@ -1,6 +1,6 @@
 # Voice notifications
 
-ReplayNotify v2.1 includes eight original AI-generated English notification lines. They are local PCM WAV files, and no online service is used during playback.
+ReplayNotify v2.2 includes eight original AI-generated English notification lines. They are local PCM WAV files, and no online service is used during playback.
 
 | Sound in OBS | File |
 | --- | --- |
@@ -13,7 +13,7 @@ ReplayNotify v2.1 includes eight original AI-generated English notification line
 | Wow, you're actually good | voice_sarcastic.wav |
 | Let's gooo! | voice_hype.wav |
 
-Select a voice in **Tools > Scripts > ReplayNotify.lua > Sound**, then use **Preview sound only**. Voices follow the common WAV volume and notification timing settings. In Immediate mode, a line saying that a replay was saved is only acknowledgment of the request; for accurate semantics, choose a nonverbal sound or a line such as "Clip that!".
+Select a voice in **Tools > Scripts > ReplayNotify.lua > Sound**, then use **Preview sound only**. Voices follow the common WAV volume and notification timing settings. In Immediate mode, a line saying that a replay was saved is only acknowledgment of the request; the same sound is played in both timing modes. An optional warning can alert you when a save is not confirmed.
 
 ## Audio attribution
 

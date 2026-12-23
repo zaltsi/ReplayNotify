@@ -214,11 +214,11 @@ notify = function(preview, requested, warning)
     file:close()
     -- Sound is played directly in OBS, never by the popup helper.
     local args = string.format('%d %s silent %s %d %s %s %s "" 0 %d %s %s', duration, corner,
-        warning and "warning" or (preview and "preview" or (requested and "request" or "saved")), opacity, background, accent, foreground, popup_size, animation, monitor_choice)
+        warning and "warning" or (preview and "preview" or "saved"), opacity, background, accent, foreground, popup_size, animation, monitor_choice)
     local ok, err = pcall(function()
         local code = tonumber(shell.ShellExecuteW(nil, wide("open"), wide(exe), wide(args), nil, 4))
         if code <= 32 then error("ShellExecuteW returned " .. tostring(code)) end
-        obs.script_log(obs.LOG_INFO, warning and "Unconfirmed warning notification launched" or (preview and "Preview launched" or (requested and "Replay requested notification launched" or "Replay saved notification launched")))
+        obs.script_log(obs.LOG_INFO, warning and "Unconfirmed warning notification launched" or (preview and "Preview launched" or (requested and "Optimistic Replay saved notification launched (not confirmed)" or "Replay saved notification launched")))
     end)
     if not ok then obs.script_log(obs.LOG_ERROR, "Notification failed: " .. tostring(err)) end
 end
@@ -248,7 +248,7 @@ local function on_hotkey(pressed)
 end
 
 function script_description()
-    return "ReplayNotify v2.1 - replay notifications for OBS. Choose a settings section below."
+    return "ReplayNotify v2.2 - replay notifications for OBS. Choose a settings section below."
 end
 
 function script_defaults(s)
@@ -378,7 +378,7 @@ function script_properties()
         local ok, dark = pcall(obs.obs_frontend_is_theme_dark)
         if ok then note_color = dark and "#FFB74D" or "#925500" end
     end
-    local note_text = '<span style="color:' .. note_color .. '"><b>Immediate mode</b> acknowledges a request, not a confirmed save. The warning HUD is enabled by default; enable warning audio in Save warning for exclusive fullscreen.</span>'
+    local note_text = '<span style="color:' .. note_color .. '"><b>Immediate mode</b> shows Replay saved immediately, before OBS confirms. This is not proof that a file was saved. The warning HUD is enabled by default; enable warning audio in Save warning for exclusive fullscreen.</span>'
     local note = obs.obs_properties_add_text(p, "immediate_note", note_text, obs.OBS_TEXT_INFO)
     if obs.obs_property_text_set_info_word_wrap then obs.obs_property_text_set_info_word_wrap(note, true) end
     local warning_setting = obs.obs_properties_add_bool(p, "warn_unconfirmed", "Show warning HUD")
@@ -441,7 +441,7 @@ function script_load(s)
         local saved = obs.obs_data_get_array(s, "replaynotify_hotkey")
         obs.obs_hotkey_load(hotkey_id, saved)
         obs.obs_data_array_release(saved)
-        obs.script_log(obs.LOG_INFO, "ReplayNotify v2.1 loaded")
+        obs.script_log(obs.LOG_INFO, "ReplayNotify v2.2 loaded")
     else
         obs.script_log(obs.LOG_ERROR, "Replay Notify requires an OBS build with the replay saved event")
     end

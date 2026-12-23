@@ -1,6 +1,6 @@
 # ReplayNotify — detailed reference
 
-**v2.1 · OBS Studio for Windows 10/11**
+**v2.2 · OBS Studio for Windows 10/11**
 
 Customizable replay-buffer notifications, with instant audio feedback and an optional desktop overlay. No game injection, drivers, background helper, RTSS, or Xbox Game Bar required.
 
@@ -21,7 +21,7 @@ The executable is an unsigned, locally compiled Windows helper for the visual po
 | | Normal / Confirmed (default) | Immediate request |
 | --- | --- | --- |
 | Sound | OBS reports the replay was saved | As soon as ReplayNotify receives the save hotkey |
-| Visual popup | "Replay saved" after OBS confirms | "Replay requested" when the save request is dispatched |
+| Visual popup | "Replay saved" after OBS confirms | "Replay saved" immediately when the save request is dispatched |
 | Delay | Typically about 1–2 seconds in our testing; varies with replay size and storage | No intentional disk-write delay; popup startup and animation may add a small delay |
 | Reliability | Confirms OBS reported success | Acknowledges the request, not successful file creation; false-positive success sounds are possible |
 | Hotkey | Existing OBS Save Replay or ReplayNotify hotkey | ReplayNotify hotkey required |
@@ -42,11 +42,11 @@ Select **Notification timing > Normal / Confirmed**. Keep your existing OBS Save
 
 **What the amber note means:** Immediate mode is an intentional trade-off between responsiveness and certainty, not an indication that something is broken. Normally, OBS must finish writing a replay before ReplayNotify can display or play a confirmation. Immediate mode instead gives feedback as soon as the custom hotkey is received. Most save requests will complete normally, but a requested replay can fail or take longer than expected. The initial notification is not proof that a file exists; use the optional save warning as a safeguard.
 
-The sound starts before the save request is sent to OBS, and the visual popup is launched immediately after the request is dispatched. Neither waits for disk writing. The popup says "Replay requested" rather than "Replay saved", because the save has not yet been confirmed. The subsequent successful-save event cancels the warning without replaying the audio or showing another popup.
+The sound starts before the save request is sent to OBS, and the visual popup is launched immediately after the request is dispatched. Neither waits for disk writing. The popup says "Replay saved" in both modes. In Immediate mode this is optimistic feedback, not a confirmation that a file exists. The subsequent successful-save event cancels the warning without replaying the audio or showing another popup.
 
 If Replay Buffer is not active, the ReplayNotify hotkey does not notify or request a save. The original OBS hotkey can still save, but it will not trigger audio or HUD in Immediate mode.
 
-A short nonverbal sound is preferable in Immediate mode: a voice line saying "Replay saved" may imply success before it is confirmed.
+Both modes use the same selected sound. A voice line saying "Replay saved" gives optimistic feedback in Immediate mode, before OBS confirms the file.
 
 ### Unconfirmed-save warning (recommended with Immediate mode)
 
@@ -172,7 +172,9 @@ Run build.ps1 or use PowerShell in the project folder:
 - build.ps1: local executable build.
 - LICENSE: project license.
 
-## v2.1 release notes
+## v2.2 release notes
+
+- Immediate feedback now uses the same "Replay saved" HUD and sound as Normal mode. The warning remains independent.
 
 - Normal / Confirmed and Immediate request notification modes.
 - Independent warning HUD and audio, with a five-second default timeout and an amber explanation of Immediate mode.
